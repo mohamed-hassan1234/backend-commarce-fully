@@ -32,12 +32,11 @@ app.use(cookieParser());
 // Enhanced CORS setup
 app.use(
   cors({
-    origin: "http://localhost:5176",
+    origin: true, // allow any origin
     credentials: true,
-    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
-    allowedHeaders: ["Content-Type", "Authorization", "X-Requested-With"],
   })
 );
+
 
 // Serve static files
 app.use(express.static(path.join(__dirname, "public")));
